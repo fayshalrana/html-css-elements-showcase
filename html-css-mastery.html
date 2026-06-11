@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A comprehensive showcase of HTML elements and CSS techniques">
+  <meta name="author" content="Web Programming Student">
+  <title>HTML &amp; CSS Mastery Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       CSS CUSTOM PROPERTIES (Variables)
+       ============================================ */
+    :root {
+      --color-primary: #6366f1;
+      --color-primary-dark: #4f46e5;
+      --color-secondary: #ec4899;
+      --color-accent: #14b8a6;
+      --color-bg: #0f172a;
+      --color-surface: #1e293b;
+      --color-surface-light: #334155;
+      --color-text: #f1f5f9;
+      --color-text-muted: #94a3b8;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-sm: 0.375rem;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --spacing: 1.5rem;
+    }
+
+    /* ============================================
+       CSS RESET & BASE STYLES
+       ============================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ============================================
+       TYPOGRAPHY
+       ============================================ */
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.2;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 { font-size: clamp(2rem, 5vw, 3rem); }
+    h2 { font-size: clamp(1.5rem, 3vw, 2rem); color: var(--color-primary); }
+    h3 { font-size: 1.375rem; }
+    h4 { font-size: 1.125rem; }
+    h5 { font-size: 1rem; font-weight: 600; }
+    h6 { font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    p { margin-bottom: 1rem; }
+
+    a {
+      color: var(--color-accent);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    a:hover { color: var(--color-secondary); }
+    a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+    /* ============================================
+       LAYOUT — HEADER & NAVIGATION
+       ============================================ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-surface-light);
+      padding: 1rem 2rem;
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-weight: 500;
+      font-size: 0.9rem;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-accent);
+      transition: width var(--transition);
+    }
+
+    nav a:hover::after { width: 100%; }
+
+    /* ============================================
+       LAYOUT — MAIN CONTAINER & GRID
+       ============================================ */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    main {
+      padding: 2rem 0 4rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: radial-gradient(ellipse at top, rgba(99, 102, 241, 0.15), transparent 60%);
+      margin-bottom: 3rem;
+    }
+
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--color-text-muted);
+      max-width: 600px;
+      margin: 1rem auto 2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background: var(--color-surface);
+      border: 1px solid var(--color-surface-light);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--color-accent);
+      margin-bottom: 1rem;
+    }
+
+    /* ============================================
+       SECTION CARDS — FLEXBOX & GRID
+       ============================================ */
+    section {
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--color-surface-light);
+    }
+
+    .section-title span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      background: var(--color-primary);
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-surface-light);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card h3 {
+      color: var(--color-text);
+      margin-bottom: 0.75rem;
+    }
+
+    /* ============================================
+       TEXT FORMATTING DEMO
+       ============================================ */
+    .text-demo {
+      background: var(--color-surface);
+      padding: 1.5rem;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--color-primary);
+    }
+
+    .text-demo strong { color: #fbbf24; }
+    .text-demo em { color: var(--color-secondary); font-style: italic; }
+    .text-demo mark { background: rgba(236, 72, 153, 0.3); color: inherit; padding: 0 0.25rem; }
+    .text-demo del { color: #ef4444; }
+    .text-demo ins { color: #22c55e; text-decoration: underline; }
+    .text-demo code {
+      font-family: var(--font-mono);
+      background: var(--color-bg);
+      padding: 0.15rem 0.4rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      color: var(--color-accent);
+    }
+    .text-demo kbd {
+      font-family: var(--font-mono);
+      background: var(--color-surface-light);
+      border: 1px solid #64748b;
+      border-radius: 4px;
+      padding: 0.1rem 0.4rem;
+      font-size: 0.8rem;
+      box-shadow: 0 2px 0 #475569;
+    }
+    .text-demo abbr { border-bottom: 1px dotted var(--color-accent); cursor: help; }
+    .text-demo cite { font-style: italic; color: var(--color-text-muted); }
+    .text-demo q { quotes: '"' '"' "'" "'"; font-style: italic; color: var(--color-accent); }
+    .text-demo q::before { content: open-quote; }
+    .text-demo q::after { content: close-quote; }
+
+    blockquote {
+      border-left: 4px solid var(--color-secondary);
+      padding: 1rem 1.5rem;
+      margin: 1rem 0;
+      background: rgba(236, 72, 153, 0.08);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-style: italic;
+    }
+
+    blockquote cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.875rem;
+      font-style: normal;
+      color: var(--color-text-muted);
+    }
+
+    pre {
+      font-family: var(--font-mono);
+      background: var(--color-bg);
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.7;
+      border: 1px solid var(--color-surface-light);
+      margin: 1rem 0;
+    }
+
+    /* ============================================
+       LISTS
+       ============================================ */
+    .list-demo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .list-demo > div { flex: 1; min-width: 200px; }
+
+    ul, ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+    ul li::marker { color: var(--color-primary); }
+    ol li::marker { color: var(--color-accent); font-weight: 600; }
+
+    dl { margin-bottom: 1rem; }
+    dt { font-weight: 600; color: var(--color-primary); margin-top: 0.75rem; }
+    dd { margin-left: 1.5rem; color: var(--color-text-muted); }
+
+    /* ============================================
+       TABLE STYLES
+       ============================================ */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-surface-light);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    caption {
+      caption-side: top;
+      text-align: left;
+      font-weight: 600;
+      padding: 0.75rem 1rem;
+      background: var(--color-surface-light);
+      color: var(--color-text);
+    }
+
+    thead { background: var(--color-primary); }
+    thead th { color: white; }
+
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--color-surface-light);
+    }
+
+    tbody tr:nth-child(even) { background: rgba(51, 65, 85, 0.3); }
+    tbody tr:hover { background: rgba(99, 102, 241, 0.1); }
+
+    tfoot {
+      background: var(--color-surface-light);
+      font-weight: 600;
+    }
+
+    col.highlight { background: rgba(20, 184, 166, 0.05); }
+
+    /* ============================================
+       FORM STYLES
+       ============================================ */
+    form {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    fieldset {
+      border: 1px solid var(--color-surface-light);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    legend {
+      font-weight: 600;
+      color: var(--color-primary);
+      padding: 0 0.5rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+      color: var(--color-text-muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      background: var(--color-bg);
+      border: 1px solid var(--color-surface-light);
+      border-radius: var(--radius-sm);
+      color: var(--color-text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+    }
+
+    input[type="checkbox"], input[type="radio"] {
+      width: auto;
+      accent-color: var(--color-primary);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .checkbox-group, .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .checkbox-group label, .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+      color: white;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--color-text);
+      border: 1px solid var(--color-surface-light);
+    }
+
+    .btn-secondary:hover {
+      background: var(--color-surface-light);
+    }
+
+    output {
+      display: block;
+      padding: 0.75rem;
+      background: var(--color-bg);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      color: var(--color-accent);
+      margin-top: 0.5rem;
+    }
+
+    /* ============================================
+       MEDIA ELEMENTS
+       ============================================ */
+    figure {
+      margin: 1rem 0;
+      text-align: center;
+    }
+
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--color-surface-light);
+    }
+
+    figcaption {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      font-style: italic;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    video, audio {
+      width: 100%;
+      border-radius: var(--radius-md);
+    }
+
+    /* ============================================
+       PROGRESS & METER
+       ============================================ */
+    progress, meter {
+      width: 100%;
+      height: 1.25rem;
+      border-radius: var(--radius-sm);
+    }
+
+    progress::-webkit-progress-bar { background: var(--color-surface-light); border-radius: var(--radius-sm); }
+    progress::-webkit-progress-value { background: var(--color-primary); border-radius: var(--radius-sm); }
+    meter::-webkit-meter-bar { background: var(--color-surface-light); border-radius: var(--radius-sm); }
+    meter::-webkit-meter-optimum-value { background: var(--color-accent); }
+
+    /* ============================================
+       DETAILS & SUMMARY (Accordion)
+       ============================================ */
+    details {
+      background: var(--color-surface);
+      border: 1px solid var(--color-surface-light);
+      border-radius: var(--radius-md);
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 1rem 1.25rem;
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background var(--transition);
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: '+';
+      font-size: 1.25rem;
+      color: var(--color-primary);
+      transition: transform var(--transition);
+    }
+
+    details[open] summary::after {
+      content: '−';
+      transform: rotate(180deg);
+    }
+
+    details[open] summary { background: var(--color-surface-light); }
+
+    details .content { padding: 0 1.25rem 1.25rem; color: var(--color-text-muted); }
+
+    /* ============================================
+       CSS ANIMATIONS & TRANSFORMS
+       ============================================ */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.05); }
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .animated-box {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary), var(--color-accent));
+      background-size: 200% 200%;
+      animation: gradientShift 3s ease infinite, pulse 2s ease-in-out infinite;
+      border-radius: var(--radius-md);
+      margin: 1rem auto;
+    }
+
+    .css-demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .css-box {
+      height: 100px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 0.5rem;
+      animation: slideIn 0.6s ease forwards;
+    }
+
+    .box-shadow-demo {
+      background: var(--color-surface);
+      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+    }
+
+    .gradient-demo {
+      background: linear-gradient(45deg, #6366f1, #ec4899, #14b8a6);
+      color: white;
+    }
+
+    .transform-demo {
+      background: var(--color-primary);
+      color: white;
+      transform: rotate(-3deg) skewX(-2deg);
+    }
+
+    .filter-demo {
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect fill="%236366f1" width="100" height="100"/></svg>');
+      filter: hue-rotate(90deg) saturate(1.5);
+      color: white;
+    }
+
+    .clip-demo {
+      background: var(--color-accent);
+      color: white;
+      clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+    }
+
+    /* ============================================
+       FLEXBOX DEMO
+       ============================================ */
+    .flex-demo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: var(--color-bg);
+      border-radius: var(--radius-md);
+      flex-wrap: wrap;
+    }
+
+    .flex-item {
+      flex: 1;
+      min-width: 60px;
+      padding: 1rem;
+      background: var(--color-primary);
+      color: white;
+      text-align: center;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .flex-item:nth-child(2) { flex: 2; background: var(--color-secondary); }
+    .flex-item:nth-child(3) { background: var(--color-accent); }
+
+    /* ============================================
+       POSITIONING DEMO
+       ============================================ */
+    .position-demo {
+      position: relative;
+      height: 200px;
+      background: var(--color-bg);
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--color-surface-light);
+      margin-top: 1rem;
+    }
+
+    .pos-relative {
+      position: relative;
+      top: 20px;
+      left: 20px;
+      background: var(--color-primary);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      display: inline-block;
+      font-size: 0.85rem;
+    }
+
+    .pos-absolute {
+      position: absolute;
+      top: 50%;
+      right: 20px;
+      transform: translateY(-50%);
+      background: var(--color-secondary);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+    }
+
+    /* ============================================
+       ASIDE SIDEBAR
+       ============================================ */
+    .content-with-aside {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 2rem;
+    }
+
+    aside {
+      background: var(--color-surface);
+      border: 1px solid var(--color-surface-light);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      height: fit-content;
+      position: sticky;
+      top: 5rem;
+    }
+
+    aside h3 { font-size: 1rem; margin-bottom: 1rem; }
+
+    aside ul { list-style: none; padding: 0; }
+    aside li { padding: 0.4rem 0; border-bottom: 1px solid var(--color-surface-light); }
+    aside li:last-child { border-bottom: none; }
+
+    /* ============================================
+       HR, TIME, ADDRESS, RUBY
+       ============================================ */
+    hr {
+      border: none;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+      margin: 2rem 0;
+    }
+
+    time { color: var(--color-accent); font-weight: 500; }
+
+    address {
+      font-style: normal;
+      background: var(--color-surface);
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--color-accent);
+    }
+
+    ruby { font-size: 1.1rem; }
+    rt { font-size: 0.65rem; color: var(--color-text-muted); }
+
+    /* ============================================
+       CANVAS & SVG
+       ============================================ */
+    canvas {
+      border: 1px solid var(--color-surface-light);
+      border-radius: var(--radius-md);
+      display: block;
+      margin: 1rem auto;
+      background: var(--color-bg);
+    }
+
+    .inline-svg {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    footer {
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-surface-light);
+      padding: 2rem;
+      text-align: center;
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer a { color: var(--color-primary); }
+
+    /* ============================================
+       PSEUDO-ELEMENTS & SELECTORS DEMO
+       ============================================ */
+    .selector-demo p:first-child::first-letter {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      float: left;
+      line-height: 1;
+      margin-right: 0.5rem;
+    }
+
+    .selector-demo p:nth-child(even) { color: var(--color-text-muted); }
+
+    [data-highlight="true"] {
+      background: rgba(20, 184, 166, 0.15);
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ============================================
+       RESPONSIVE — MEDIA QUERIES
+       ============================================ */
+    @media (max-width: 768px) {
+      header .container { flex-direction: column; text-align: center; }
+      nav ul { justify-content: center; }
+      .content-with-aside { grid-template-columns: 1fr; }
+      aside { position: static; }
+      .hero { padding: 2rem 1rem; }
+    }
+
+    @media print {
+      header, aside, form, .animated-box { display: none; }
+      body { background: white; color: black; }
+    }
+
+    /* ============================================
+       UTILITY CLASSES
+       ============================================ */
+    .text-center { text-align: center; }
+    .text-muted { color: var(--color-text-muted); }
+    .mt-1 { margin-top: 1rem; }
+    .mb-1 { margin-bottom: 1rem; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SEMANTIC HEADER -->
+  <header>
+    <div class="container">
+      <div class="logo">&lt;HTML/CSS/&gt;</div>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#text">Text</a></li>
+          <li><a href="#lists">Lists</a></li>
+          <li><a href="#tables">Tables</a></li>
+          <li><a href="#forms">Forms</a></li>
+          <li><a href="#media">Media</a></li>
+          <li><a href="#css">CSS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <div class="hero">
+    <span class="badge">Complete Reference</span>
+    <h1>HTML &amp; CSS Mastery Showcase</h1>
+    <p>A comprehensive demonstration of <strong>HTML elements</strong> and <strong>CSS techniques</strong> — from semantic structure to advanced styling.</p>
+    <a href="#text" class="btn btn-primary">Explore Elements</a>
+  </div>
+
+  <main class="container">
+
+    <!-- HEADING HIERARCHY DEMO -->
+    <section id="headings" aria-labelledby="headings-title">
+      <div class="section-title">
+        <span>0</span>
+        <h2 id="headings-title">Heading Hierarchy</h2>
+      </div>
+      <div class="card">
+        <h1>Heading Level 1</h1>
+        <h2>Heading Level 2</h2>
+        <h3>Heading Level 3</h3>
+        <h4>Heading Level 4</h4>
+        <h5>Heading Level 5</h5>
+        <h6>Heading Level 6</h6>
+      </div>
+    </section>
+
+    <hr>
+
+      <!-- TEXT FORMATTING -->
+      <section id="text" aria-labelledby="text-title">
+        <div class="section-title">
+          <span>1</span>
+          <h2 id="text-title">Text Formatting Elements</h2>
+        </div>
+
+        <div class="content-with-aside">
+          <div>
+            <div class="text-demo selector-demo" data-highlight="true">
+              <p>This paragraph demonstrates <strong>strong (bold)</strong>, <em>emphasis (italic)</em>, <mark>highlighted text</mark>, <small>smaller text</small>, <del>deleted text</del>, and <ins>inserted text</ins>.</p>
+              <p>Scientific notation: H<sub>2</sub>O and E = mc<sup>2</sup>. Use <code>console.log()</code> or press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save.</p>
+              <p>The <abbr title="HyperText Markup Language">HTML</abbr> standard is maintained by the <cite>WHATWG</cite>. As someone once said, <q>Code is poetry</q>.</p>
+              <p>Variable example: <var>x</var> = <samp>42</samp> (sample output from program).</p>
+            </div>
+
+            <blockquote>
+              "The best way to predict the future is to invent it."
+              <cite>— Alan Kay</cite>
+            </blockquote>
+
+            <pre><code>&lt;!-- HTML Comment Example --&gt;
+&lt;div class="container"&gt;
+  &lt;p&gt;Hello, World!&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+            <p>Published on <time datetime="2026-06-11">June 11, 2026</time></p>
+
+            <p>Ruby annotation: <ruby>漢<rt>kan</rt>字<rt>ji</rt></ruby></p>
+
+            <address>
+              Contact: Web Developer<br>
+              123 Code Street, Dev City<br>
+              Email: <a href="mailto:dev@example.com">dev@example.com</a>
+            </address>
+          </div>
+
+          <aside>
+            <h3>Text Elements</h3>
+            <ul>
+              <li><code>&lt;strong&gt;</code> — Importance</li>
+              <li><code>&lt;em&gt;</code> — Emphasis</li>
+              <li><code>&lt;mark&gt;</code> — Highlight</li>
+              <li><code>&lt;code&gt;</code> — Code</li>
+              <li><code>&lt;abbr&gt;</code> — Abbreviation</li>
+              <li><code>&lt;blockquote&gt;</code> — Quote</li>
+              <li><code>&lt;pre&gt;</code> — Preformatted</li>
+              <li><code>&lt;time&gt;</code> — Date/Time</li>
+              <li><code>&lt;ruby&gt;</code> — Annotations</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- LISTS -->
+      <section id="lists" aria-labelledby="lists-title">
+        <div class="section-title">
+          <span>2</span>
+          <h2 id="lists-title">List Elements</h2>
+        </div>
+        <div class="list-demo card">
+          <div>
+            <h3>Unordered List</h3>
+            <ul>
+              <li>HTML Structure</li>
+              <li>CSS Styling</li>
+              <li>JavaScript Behavior</li>
+              <li>Responsive Design</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Ordered List</h3>
+            <ol>
+              <li>Learn HTML semantics</li>
+              <li>Master CSS layout</li>
+              <li>Build projects</li>
+              <li>Deploy to production</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Description List</h3>
+            <dl>
+              <dt>HTML</dt>
+              <dd>HyperText Markup Language — structures web content</dd>
+              <dt>CSS</dt>
+              <dd>Cascading Style Sheets — styles and layouts pages</dd>
+              <dt>DOM</dt>
+              <dd>Document Object Model — programmatic page interface</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- TABLES -->
+      <section id="tables" aria-labelledby="tables-title">
+        <div class="section-title">
+          <span>3</span>
+          <h2 id="tables-title">Table Elements</h2>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <caption>Web Technology Comparison</caption>
+            <colgroup>
+              <col>
+              <col class="highlight">
+              <col>
+              <col>
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Technology</th>
+                <th scope="col">Type</th>
+                <th scope="col">Year</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>HTML5</td>
+                <td>Markup</td>
+                <td>2014</td>
+                <td>Living Standard</td>
+              </tr>
+              <tr>
+                <td>CSS3</td>
+                <td>Styling</td>
+                <td>1999+</td>
+                <td>Active</td>
+              </tr>
+              <tr>
+                <td>SVG</td>
+                <td>Graphics</td>
+                <td>2001</td>
+                <td>W3C Standard</td>
+              </tr>
+              <tr>
+                <td>Web Components</td>
+                <td>Framework</td>
+                <td>2018</td>
+                <td>Growing</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="4">Data updated: June 2026</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <!-- FORMS -->
+      <section id="forms" aria-labelledby="forms-title">
+        <div class="section-title">
+          <span>4</span>
+          <h2 id="forms-title">Form Elements</h2>
+        </div>
+        <article class="card">
+          <form action="#" method="post" onsubmit="event.preventDefault(); alert('Form submitted! (Demo only)');">
+            <fieldset>
+              <legend>Personal Information</legend>
+              <div class="form-row">
+                <div>
+                  <label for="fname">First Name</label>
+                  <input type="text" id="fname" name="fname" placeholder="John" required autocomplete="given-name">
+                </div>
+                <div>
+                  <label for="lname">Last Name</label>
+                  <input type="text" id="lname" name="lname" placeholder="Doe" autocomplete="family-name">
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                </div>
+                <div>
+                  <label for="phone">Phone</label>
+                  <input type="tel" id="phone" name="phone" placeholder="+1 234 567 890">
+                </div>
+              </div>
+              <div>
+                <label for="website">Website</label>
+                <input type="url" id="website" name="website" placeholder="https://example.com">
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Preferences</legend>
+              <div>
+                <label for="skill">Skill Level</label>
+                <input type="range" id="skill" name="skill" min="0" max="100" value="75"
+                  oninput="document.getElementById('skill-output').value = this.value + '%'">
+                <output id="skill-output" for="skill">75%</output>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label for="birthdate">Birth Date</label>
+                  <input type="date" id="birthdate" name="birthdate">
+                </div>
+                <div>
+                  <label for="favcolor">Favorite Color</label>
+                  <input type="color" id="favcolor" name="favcolor" value="#6366f1">
+                </div>
+              </div>
+              <div>
+                <label for="language">Programming Language</label>
+                <input list="languages" id="language" name="language" placeholder="Select or type...">
+                <datalist id="languages">
+                  <option value="HTML/CSS">
+                  <option value="JavaScript">
+                  <option value="Python">
+                  <option value="TypeScript">
+                </datalist>
+              </div>
+              <div>
+                <label for="country">Country</label>
+                <select id="country" name="country">
+                  <optgroup label="Asia">
+                    <option value="bd">Bangladesh</option>
+                    <option value="in">India</option>
+                    <option value="jp">Japan</option>
+                  </optgroup>
+                  <optgroup label="Europe">
+                    <option value="uk">United Kingdom</option>
+                    <option value="de">Germany</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div>
+                <label for="bio">Bio</label>
+                <textarea id="bio" name="bio" rows="3" placeholder="Tell us about yourself..."></textarea>
+              </div>
+              <div>
+                <label for="resume">Upload Resume</label>
+                <input type="file" id="resume" name="resume" accept=".pdf,.doc">
+              </div>
+              <div>
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" minlength="8" placeholder="Min 8 characters">
+              </div>
+              <div class="checkbox-group">
+                <label><input type="checkbox" name="subscribe" value="newsletter"> Subscribe to newsletter</label>
+                <label><input type="checkbox" name="terms" required> Accept terms</label>
+              </div>
+              <div class="radio-group">
+                <label><input type="radio" name="experience" value="beginner"> Beginner</label>
+                <label><input type="radio" name="experience" value="intermediate" checked> Intermediate</label>
+                <label><input type="radio" name="experience" value="advanced"> Advanced</label>
+              </div>
+              <input type="hidden" name="form-id" value="demo-001">
+            </fieldset>
+
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary">Submit Form</button>
+              <button type="reset" class="btn btn-secondary">Reset</button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <!-- MEDIA -->
+      <section id="media" aria-labelledby="media-title">
+        <div class="section-title">
+          <span>5</span>
+          <h2 id="media-title">Media Elements</h2>
+        </div>
+        <div class="media-grid">
+          <figure>
+            <picture>
+              <source media="(min-width: 768px)" srcset="https://picsum.photos/seed/htmlcss/600/300">
+              <img src="https://picsum.photos/seed/htmlcss/400/200" alt="Placeholder image demonstrating the img element" width="400" height="200" loading="lazy">
+            </picture>
+            <figcaption>Figure with picture, source &amp; img elements</figcaption>
+          </figure>
+
+          <div class="card">
+            <h3>Audio Element</h3>
+            <audio controls preload="metadata">
+              <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+
+          <div class="card">
+            <h3>Video Element</h3>
+            <video controls width="100%" poster="https://picsum.photos/seed/video/400/200">
+              <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+              Your browser does not support the video element.
+            </video>
+          </div>
+        </div>
+
+        <div class="card mt-1">
+          <h3>Progress &amp; Meter</h3>
+          <p class="text-muted mb-1">Course Progress</p>
+          <progress value="72" max="100">72%</progress>
+          <p class="text-muted mb-1 mt-1">Disk Usage</p>
+          <meter value="0.6" min="0" max="1" low="0.3" high="0.7" optimum="0.5">60%</meter>
+        </div>
+
+        <div class="card mt-1">
+          <h3>Canvas Element</h3>
+          <canvas id="demoCanvas" width="300" height="120" aria-label="Decorative canvas drawing"></canvas>
+        </div>
+
+        <div class="card mt-1">
+          <h3>Inline SVG</h3>
+          <div class="inline-svg">
+            <svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">
+              <circle cx="30" cy="30" r="25" fill="none" stroke="#6366f1" stroke-width="3"/>
+              <rect x="15" y="15" width="30" height="30" fill="#ec4899" opacity="0.6" rx="4"/>
+            </svg>
+            <svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">
+              <polygon points="30,5 55,55 5,55" fill="#14b8a6"/>
+            </svg>
+            <svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">
+              <line x1="10" y1="50" x2="50" y2="10" stroke="#fbbf24" stroke-width="4"/>
+              <ellipse cx="30" cy="30" rx="20" ry="12" fill="none" stroke="#ec4899" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- DETAILS / ACCORDION -->
+      <section id="accordion" aria-labelledby="accordion-title">
+        <div class="section-title">
+          <span>6</span>
+          <h2 id="accordion-title">Interactive Elements</h2>
+        </div>
+        <details>
+          <summary>What is Semantic HTML?</summary>
+          <div class="content">
+            <p>Semantic HTML uses meaningful tags like <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, and <code>&lt;footer&gt;</code> to describe content structure, improving accessibility and SEO.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What is the CSS Box Model?</summary>
+          <div class="content">
+            <p>Every element is a rectangular box consisting of <strong>content</strong>, <strong>padding</strong>, <strong>border</strong>, and <strong>margin</strong>. The <code>box-sizing: border-box</code> property includes padding and border in the element's total width.</p>
+          </div>
+        </details>
+        <details open>
+          <summary>Flexbox vs CSS Grid</summary>
+          <div class="content">
+            <p><strong>Flexbox</strong> is one-dimensional — ideal for rows or columns. <strong>CSS Grid</strong> is two-dimensional — perfect for complex page layouts. Use both together for maximum flexibility.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- CSS TECHNIQUES -->
+      <section id="css" aria-labelledby="css-title">
+        <div class="section-title">
+          <span>7</span>
+          <h2 id="css-title">CSS Techniques</h2>
+        </div>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>Flexbox Layout</h3>
+            <div class="flex-demo">
+              <div class="flex-item">Flex 1</div>
+              <div class="flex-item">Flex 2 (grow)</div>
+              <div class="flex-item">Flex 3</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>CSS Grid</h3>
+            <div class="css-demo-grid">
+              <div class="css-box box-shadow-demo">Shadow</div>
+              <div class="css-box gradient-demo">Gradient</div>
+              <div class="css-box transform-demo">Transform</div>
+              <div class="css-box filter-demo">Filter</div>
+              <div class="css-box clip-demo">Clip</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Positioning</h3>
+            <div class="position-demo">
+              <span class="pos-relative">position: relative</span>
+              <span class="pos-absolute">position: absolute</span>
+            </div>
+          </div>
+
+          <div class="card text-center">
+            <h3>CSS Animation</h3>
+            <div class="animated-box" role="img" aria-label="Animated gradient box"></div>
+            <p class="text-muted">@keyframes + transform + gradient</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEMANTIC ARTICLE -->
+      <section id="article" aria-labelledby="article-title">
+        <div class="section-title">
+          <span>8</span>
+          <h2 id="article-title">Semantic Article</h2>
+        </div>
+        <article class="card">
+          <header>
+            <h3>Understanding Web Standards</h3>
+            <p class="text-muted">By <span>Web Developer</span> · <time datetime="2026-06-11">June 11, 2026</time></p>
+          </header>
+          <p>Web standards ensure that websites work consistently across all browsers and devices. The combination of <dfn>HTML</dfn> for structure, <dfn>CSS</dfn> for presentation, and JavaScript for behavior forms the foundation of every modern website.</p>
+          <p>Line break example:<br>This text appears on a new line using the <code>&lt;br&gt;</code> element.</p>
+          <footer class="text-muted" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--color-surface-light);">
+            Tags: HTML, CSS, Web Development
+          </footer>
+        </article>
+      </section>
+
+      <!-- IFRAME -->
+      <section id="iframe" aria-labelledby="iframe-title">
+        <div class="section-title">
+          <span>9</span>
+          <h2 id="iframe-title">Embedded Content</h2>
+        </div>
+        <div class="card">
+          <h3>iframe Element</h3>
+          <iframe
+            src="about:blank"
+            title="Demo iframe"
+            width="100%"
+            height="100"
+            style="border: 1px solid var(--color-surface-light); border-radius: var(--radius-md); background: var(--color-bg);"
+            sandbox="allow-scripts"
+          ></iframe>
+          <p class="text-muted mt-1" style="font-size: 0.85rem;">Sandboxed iframe for security demonstration.</p>
+        </div>
+      </section>
+
+      <!-- MAP ELEMENT (demonstration) -->
+      <section id="map" aria-labelledby="map-title">
+        <div class="section-title">
+          <span>10</span>
+          <h2 id="map-title">Image Map</h2>
+        </div>
+        <div class="card text-center">
+          <img src="https://picsum.photos/seed/mapdemo/400/150" alt="Image map demo" usemap="#shapemap" width="400" height="150" style="border-radius: var(--radius-md);">
+          <map name="shapemap">
+            <area shape="rect" coords="0,0,130,150" href="#text" alt="Text section" title="Go to Text">
+            <area shape="circle" coords="270,75,60" href="#forms" alt="Forms section" title="Go to Forms">
+            <area shape="poly" coords="330,0,400,0,400,150,350,150" href="#css" alt="CSS section" title="Go to CSS">
+          </map>
+          <p class="text-muted mt-1">Click different areas of the image (uses map &amp; area elements).</p>
+        </div>
+      </section>
+
+  </main>
+
+  <!-- SEMANTIC FOOTER -->
+  <footer>
+    <p>&copy; <time datetime="2026">2026</time> HTML &amp; CSS Mastery Showcase. Built by Fayshal Rana from 63(B) batch .</p>
+    <p>ID:2251091080</span>
+  </footer>
+
+  <!-- CANVAS DRAWING SCRIPT -->
+  <script>
+  (function () {
+    const canvas = document.getElementById('demoCanvas');
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+
+    const gradient = ctx.createLinearGradient(0, 0, 300, 0);
+    gradient.addColorStop(0, '#6366f1');
+    gradient.addColorStop(0.5, '#ec4899');
+    gradient.addColorStop(1, '#14b8a6');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 300, 120);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.font = '600 16px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Canvas API Drawing', 150, 65);
+  })();
+  </script>
+
+</body>
+</html>
